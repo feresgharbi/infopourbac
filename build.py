@@ -79,7 +79,7 @@ def ld(obj):
 LOGO_SVG = ('<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#c8102e"/>'
             '<path d="M15 12l-6 8 6 8M25 12l6 8-6 8" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-NAV = [('cours/', 'Cours'), ('algorithmes-classiques/', 'Algorithmes'), ('glossaire/', 'Glossaire')]
+NAV = [('cours/', 'Cours'), ('exercices/', 'Séries'), ('algorithmes-classiques/', 'Algorithmes'), ('glossaire/', 'Glossaire')]
 
 
 NB_RE = re.compile(r'(<(pre|script|style|code|textarea)\b.*?</\2>|<[^>]+>)', re.S)
@@ -177,7 +177,7 @@ def layout(slug, title, desc, body, schema, og_type='article', crumbs=None):
     <div><h2>Le cours</h2><ol class="flist">{footer_ch}</ol></div>
     <div><h2>Ressources</h2><ul class="flist">
       <li><a href="/algorithmes-classiques/">Algorithmes classiques</a></li>
-      <li><a href="/exercices/serie-boucle-pour/">Exercices : boucle Pour</a></li>
+      <li><a href="/exercices/">Séries d'exercices</a></li>
       <li><a href="/glossaire/">Glossaire</a></li>
       <li><a href="/a-propos/">À propos</a></li>
     </ul></div>
@@ -248,6 +248,8 @@ def article_page(p, prev=None, nxt=None, kind='Cours'):
     crumbs = [('/', 'Accueil')]
     if 'n' in p:
         crumbs.append(('/cours/', 'Cours'))
+    elif p in SERIES:
+        crumbs.append(('/exercices/', 'Séries'))
     crumbs.append((href(p['slug']), p['short']))
     art = {'@type': ['Article', 'LearningResource'], '@id': url(p['slug']) + '#article', 'headline': p['h1'],
            'description': p['desc'], 'inLanguage': 'fr-TN', 'datePublished': UPDATED, 'dateModified': UPDATED,
@@ -389,6 +391,29 @@ def cours_index():
                   body, [ORG, course_ld(), itemlist], og_type='website', crumbs=[('/', 'Accueil'), ('/cours/', 'Cours')])
 
 
+def series_index():
+    rows = ''.join(f'''<li><a class="card row" href="{href(s['slug'])}"><span class="art">{thumb(s['slug'])}</span><span class="cbody"><span class="ck">{len(s['body'])} exercices corrigés</span><span class="ct">{escape(s['h1'])}</span><span class="cd">{escape(s['desc'])}</span></span></a></li>''' for s in SERIES)
+    body = f'''
+<header class="chead">
+  <div class="wrap cheadgrid">
+    <div class="cheadtext">
+      <p class="chapnum"><span>Pour s'entraîner · {len(SERIES)} série{'s' if len(SERIES) > 1 else ''}</span></p>
+      <h1>Séries d'exercices corrigés</h1>
+      <p class="meta">Énoncé, exemple d'exécution, puis la correction : algorithme, TDO et Python.</p>
+    </div>
+    <div class="cheadart">{thumb(SERIES[0]['slug'])}</div>
+  </div>
+</header>
+<div class="wrap narrow">
+  <p class="lead pagelead">Des exercices classés du plus facile au plus difficile, sur chaque notion du programme. Cherche d'abord seul, sur papier, puis ouvre la correction.</p>
+  <ol class="cards list">{rows}</ol>
+</div>'''
+    itemlist = {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i, 'url': url(s['slug']), 'name': s['h1']} for i, s in enumerate(SERIES, 1)]}
+    return layout('exercices', "Exercices corrigés d'informatique | Bac Sciences",
+                  "Séries d'exercices corrigés d'informatique pour le Bac scientifique en Tunisie : énoncés, algorithme, TDO et Python.",
+                  body, [ORG, itemlist], og_type='website', crumbs=[('/', 'Accueil'), ('/exercices/', 'Séries')])
+
+
 def glossaire_page():
     terms = sorted(GLOSSAIRE, key=lambda t: t[0].lower())
     letters = sorted({t[0][0].upper() for t in terms})
@@ -475,7 +500,7 @@ def main():
     if FIGS:
         raise SystemExit('Figures sans section correspondante : %s' % sorted(FIGS))
     pages = [('', home_page(), '1.0'), ('cours', cours_index(), '0.9')] + pages + [
-        ('glossaire', glossaire_page(), '0.7'), ('a-propos', about_page(), '0.4')]
+        ('exercices', series_index(), '0.8'), ('glossaire', glossaire_page(), '0.7'), ('a-propos', about_page(), '0.4')]
     for slug, html, _ in pages:
         write((slug + '/' if slug else '') + 'index.html', html)
     write('404.html', notfound_page())
