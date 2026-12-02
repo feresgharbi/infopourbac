@@ -1,0 +1,167 @@
+1
+00:00:00,600 --> 00:00:02,920
+Comment afficher « Bonjour » cent fois ?
+
+2
+00:00:03,120 --> 00:00:06,038
+Écrire cent lignes ? Beaucoup trop long !
+
+3
+00:00:06,238 --> 00:00:08,648
+Avec une boucle, deux lignes suffisent.
+
+4
+00:00:08,848 --> 00:00:13,511
+Dans cette vidéo, on découvre la boucle Pour, en algorithme et en Python.
+
+5
+00:00:14,161 --> 00:00:16,476
+Une boucle répète un bloc d’instructions.
+
+6
+00:00:16,676 --> 00:00:20,198
+On utilise la boucle Pour quand le nombre de tours est connu à l’avance.
+
+7
+00:00:20,398 --> 00:00:24,930
+À chaque tour, une variable, le compteur, change de valeur automatiquement.
+
+8
+00:00:25,580 --> 00:00:29,898
+En algorithme, on écrit : Pour i de 1 à 5 Faire.
+
+9
+00:00:30,098 --> 00:00:33,160
+Ensuite, le bloc à répéter, puis Fin Pour.
+
+10
+00:00:33,360 --> 00:00:38,063
+En Python, cela devient : for i in range(1, 6).
+
+11
+00:00:38,263 --> 00:00:41,148
+N’oublie pas les deux-points, et l’indentation du bloc.
+
+12
+00:00:41,798 --> 00:00:43,844
+Exécutons ce programme pas à pas.
+
+13
+00:00:44,044 --> 00:00:47,267
+Premier tour : i vaut 1. On affiche 1.
+
+14
+00:00:47,467 --> 00:00:50,876
+Deuxième tour : i vaut 2. On affiche 2.
+
+15
+00:00:51,076 --> 00:00:54,825
+Troisième tour : i vaut 3. On affiche 3.
+
+16
+00:00:55,025 --> 00:00:57,288
+Quatrième tour : on affiche 4.
+
+17
+00:00:57,488 --> 00:00:59,720
+Cinquième tour : on affiche 5.
+
+18
+00:00:59,920 --> 00:01:02,536
+Il n’y a plus de valeur : la boucle s’arrête.
+
+19
+00:01:03,186 --> 00:01:05,006
+Attention au piège classique !
+
+20
+00:01:05,206 --> 00:01:08,179
+En algorithme, la borne 5 est incluse.
+
+21
+00:01:08,379 --> 00:01:11,095
+Mais dans range, la borne de fin est exclue.
+
+22
+00:01:11,295 --> 00:01:14,217
+Pour aller jusqu’à 5, il faut donc écrire 6.
+
+23
+00:01:14,417 --> 00:01:20,022
+Retiens la règle : Pour i de d à f devient range(d, f + 1).
+
+24
+00:01:20,772 --> 00:01:23,643
+Avec une seule valeur, range commence à zéro.
+
+25
+00:01:23,843 --> 00:01:26,551
+Avec deux valeurs, on choisit aussi le début.
+
+26
+00:01:26,751 --> 00:01:31,109
+La troisième valeur est le pas. Ici, on avance de 2 en 2.
+
+27
+00:01:31,309 --> 00:01:33,999
+Et avec un pas négatif, on compte à rebours.
+
+28
+00:01:34,949 --> 00:01:37,913
+Application : calculons la somme de 1 à 4.
+
+29
+00:01:38,113 --> 00:01:40,867
+On met zéro dans s, avant la boucle.
+
+30
+00:01:41,067 --> 00:01:44,617
+i vaut 1 : s devient 0 + 1, donc 1.
+
+31
+00:01:44,817 --> 00:01:48,549
+i vaut 2 : s devient 1 + 2, donc 3.
+
+32
+00:01:48,749 --> 00:01:52,953
+i vaut 3 : s devient 3 + 3, donc 6.
+
+33
+00:01:53,153 --> 00:01:57,493
+i vaut 4 : s devient 6 + 4, donc 10.
+
+34
+00:01:57,693 --> 00:02:01,734
+La boucle est finie : on affiche s, c’est-à-dire 10.
+
+35
+00:02:02,484 --> 00:02:05,543
+À toi de jouer ! Qu’affiche ce programme ?
+
+36
+00:02:05,743 --> 00:02:08,040
+Mets la vidéo en pause, et réfléchis.
+
+37
+00:02:12,790 --> 00:02:15,314
+La réponse : 2, 5 et 8.
+
+38
+00:02:15,514 --> 00:02:19,545
+On part de 2, on avance de 3 en 3, et on s’arrête avant 10.
+
+39
+00:02:20,295 --> 00:02:23,315
+En résumé : nombre de tours connu, boucle Pour.
+
+40
+00:02:23,515 --> 00:02:26,113
+Dans range, la borne de fin est exclue.
+
+41
+00:02:26,313 --> 00:02:29,325
+Une somme commence à 0, un produit commence à 1.
+
+42
+00:02:29,525 --> 00:02:35,771
+Retrouve le cours complet, gratuitement, sur infopourbac.com. Bonne révision !

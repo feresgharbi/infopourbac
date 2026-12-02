@@ -531,7 +531,8 @@ CH6 = {
              ['<code>Pour i de 1 à n Faire</code>', '<code>for i in range(1, n + 1):</code>', '1, 2, …, n'],
              ['<code>Pour i de 0 à 10 (pas = 2) Faire</code>', '<code>for i in range(0, 11, 2):</code>', '0, 2, 4, 6, 8, 10'],
              ['<code>Pour i de n à 1 (pas = -1) Faire</code>', '<code>for i in range(n, 0, -1):</code>', 'n, n − 1, …, 1'],
-         ], cap="Traduire la boucle Pour avec range")),
+         ], cap="Traduire la boucle Pour avec range")
+         + TIP("Entraîne-toi avec la <a href=\"/exercices/serie-boucle-pour/\">série d'exercices corrigés sur la boucle Pour</a> : 6 exercices, du plus facile au plus difficile.", "Pour t'entraîner")),
         ('tant-que', "La boucle Tant que (condition testée avant)",
          "<p>La condition est testée <strong>avant</strong> chaque tour. Si elle est fausse dès le départ, la boucle ne s'exécute jamais.</p>"
          + DUO('''

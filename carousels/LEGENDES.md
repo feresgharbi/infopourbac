@@ -132,3 +132,38 @@ Fichiers : `carousels/instagram/1-bellech/01-05.png` et `carousels/tiktok/1-bell
 شارك البوست مع صاحبك اللي يقرا Bac scientifique 🎓
 
 #BacScientifique #Bac2027 #InfoPourBac #Informatique #Python #Algorithme #BacTunisie #تونس #باكالوريا
+
+## 2 — كيفاش تراجع l'Info (dialecte tunisien)
+
+Dossier : `instagram/2-comment-reviser/` (carré 1080×1080, Instagram et TikTok), 5 slides. Texte : `reviser-contenu.js`, puis `node make-reviser.js`.
+
+كيفاش تراجع l'Info بالساهل ؟ 👇
+1️⃣ اقرا « L'essentiel »
+2️⃣ خبّي الـPython و اكتبو وحدك
+3️⃣ قارن و صلّح غلطاتك
+الـcours الكل بلاش و من غير تسجيل : infopourbac.com
+🔖 سجّل الـpost و ابعثو لصاحبك
+
+#bactunisie #bacscientifique #bac2027 #python #algorithme #revisionbac #infopourbac
+
+## 4 — Série boucle Pour (exercices, correction sur le site)
+
+Dossier : `carre/4-serie-boucle-pour/` (carré 1080×1080, TikTok et Instagram), 8 slides. Texte dans `make.js`, puis `node make.js 4-serie-boucle-pour`.
+Correction : https://infopourbac.com/exercices/serie-boucle-pour/ (contenu dans `content/series.py`).
+
+**TikTok**
+
+6 exercices sur la boucle Pour, du plus facile au plus difficile 🔁 Tu bloques à lequel ? Dis-le en commentaire 👇
+Correction complète (algorithme + TDO + Python) sur infopourbac.com : lien en bio.
+#bactunisie #bacinfo #bacscientifique #python #algorithme #exercices #revisionbac #bac2027 #pourtoi
+
+**Instagram**
+
+Série boucle Pour : 6 exercices type Bac 🔁
+
+Table de multiplication, somme des pairs, puissance, diviseurs, occurrences, miroir d'une chaîne. Essaie seul, sur papier, avant de regarder la correction.
+
+✅ La correction complète (algorithme, TDO et Python, avec les pièges à éviter) est gratuite : lien en bio → Exercices corrigés.
+🔖 Enregistre le post et envoie-le à ton binôme de révision.
+
+#bactunisie #bacinfo #bacscientifique #bac2027 #python #algorithmique #exercices #boucle #revisionbac #tunisie

@@ -17,20 +17,21 @@ from h import DUO  # noqa: E402
 from cours1 import CHAPTERS_A  # noqa: E402
 from cours2 import CHAPTERS_B  # noqa: E402
 from pages import ALGOS, GLOSSAIRE  # noqa: E402
+from series import SERIES  # noqa: E402
 from figs import build_figs  # noqa: E402
 from thumbs import thumb  # noqa: E402
 
 BASE = 'https://infopourbac.com'
 SITE = 'InfoPourBac'
 GA_ID = 'G-G503TQX6VJ'  # Google Analytics 4
-UPDATED = '2026-11-24'
-UPDATED_FR = '24 novembre 2026'
+UPDATED = '2026-12-02'
+UPDATED_FR = '2 décembre 2026'
 OUT = os.path.join(ROOT, 'public')
 
 CHAPTERS = CHAPTERS_A + CHAPTERS_B
 for i, ch in enumerate(CHAPTERS, 1):
     ch['n'] = i
-REFS = [ALGOS]
+REFS = [ALGOS] + SERIES
 FIGS = build_figs()
 NFIGS = sum(len(v) for v in FIGS.values())
 
@@ -176,6 +177,7 @@ def layout(slug, title, desc, body, schema, og_type='article', crumbs=None):
     <div><h2>Le cours</h2><ol class="flist">{footer_ch}</ol></div>
     <div><h2>Ressources</h2><ul class="flist">
       <li><a href="/algorithmes-classiques/">Algorithmes classiques</a></li>
+      <li><a href="/exercices/serie-boucle-pour/">Exercices : boucle Pour</a></li>
       <li><a href="/glossaire/">Glossaire</a></li>
       <li><a href="/a-propos/">À propos</a></li>
     </ul></div>
@@ -199,7 +201,7 @@ def article_page(p, prev=None, nxt=None, kind='Cours'):
     bref = ''.join('<li>%s</li>' % b for b in p['bref'])
     ret = ''.join('<li>%s</li>' % r for r in p['retenir'])
     faq = ''.join('<details><summary>%s</summary><div>%s</div></details>' % (escape(q), a) for q, a in p['faq'])
-    kicker = ('Chapitre %d sur %d' % (p['n'], len(CHAPTERS))) if 'n' in p else 'Pour le Bac'
+    kicker = ('Chapitre %d sur %d' % (p['n'], len(CHAPTERS))) if 'n' in p else p.get('kind', 'Pour le Bac')
     pn = ''
     if prev or nxt:
         pn = '<nav class="prevnext" aria-label="Chapitres">%s%s</nav>' % (
@@ -251,7 +253,7 @@ def article_page(p, prev=None, nxt=None, kind='Cours'):
            'description': p['desc'], 'inLanguage': 'fr-TN', 'datePublished': UPDATED, 'dateModified': UPDATED,
            'author': {'@id': BASE + '/#org'}, 'publisher': {'@id': BASE + '/#org'},
            'mainEntityOfPage': url(p['slug']), 'image': BASE + '/assets/og.png',
-           'learningResourceType': kind, 'educationalLevel': '4ème année secondaire – Baccalauréat (sections scientifiques)',
+           'learningResourceType': p.get('kind', kind), 'educationalLevel': '4ème année secondaire – Baccalauréat (sections scientifiques)',
            'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'},
            'timeRequired': 'PT%dM' % mins, 'isAccessibleForFree': True,
            'about': [{'@type': 'Thing', 'name': x} for x in ('Algorithmique', 'Python', 'Baccalauréat tunisien')],
@@ -295,6 +297,7 @@ def home_page():
     prog = ''.join(f'''<div class="pstep"><h3><b>{g}</b>{escape(t)}</h3><ol class="cards">{''.join(card(by[n]) for n in ns)}</ol></div>'''
                    for g, (t, ns) in enumerate(groups, 1))
     refs = [('/algorithmes-classiques/', 'algorithmes-classiques', 'Algorithmes classiques', 'Premier, PGCD, chiffres, palindrome, binaire : les fonctions qui reviennent dans les sujets.'),
+            ('/exercices/serie-boucle-pour/', 'exercices/serie-boucle-pour', 'Exercices corrigés : boucle Pour', '6 exercices du plus facile au plus difficile, avec algorithme, TDO et Python.'),
             ('/glossaire/', 'glossaire', 'Glossaire', f'{len(GLOSSAIRE)} mots expliqués simplement : TDO, MOD, procédure, objectName…')]
     ref_cards = ''.join(f'''<li><a class="card wide" href="{h}"><span class="art">{thumb(k)}</span><span class="cbody"><span class="ct">{t}</span><span class="cd">{d}</span></span></a></li>''' for h, k, t, d in refs)
     body = f'''

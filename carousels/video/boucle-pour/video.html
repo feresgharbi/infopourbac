@@ -1,0 +1,149 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&family=Lexend:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;font:400 44px/1.4 Lexend;color:#171a1f;background:#fbfaf6 linear-gradient(rgba(31,95,168,.07) 2px,transparent 2px) 0 0/48px 48px}
+body::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,95,168,.07) 2px,transparent 2px) 0 0/48px 48px}
+body::after{content:"";position:absolute;left:84px;top:0;bottom:0;width:4px;background:#b8102a;opacity:.4}
+.sc{position:absolute;left:150px;right:110px;top:110px;height:750px;display:none;flex-direction:column;justify-content:center;gap:36px;z-index:1}
+h1{font:700 100px/1.2 Lexend;letter-spacing:-.02em}h2{font:600 60px/1.2 Lexend;letter-spacing:-.015em}
+b,.r{color:#b8102a;font-weight:600}
+.row{display:flex;gap:50px;align-items:stretch}.row>*{flex:1}
+.code{border-radius:24px;overflow:hidden;font:500 42px/1.65 "IBM Plex Mono"}
+.code header{font:500 28px Lexend;padding:16px 34px}
+.code pre{font:inherit;padding:20px 0 26px}.code pre div{padding:0 34px;white-space:pre}
+.al{background:#fff;border:3px solid #e4e2db}.al header{color:#6a707a;border-bottom:3px solid #e4e2db}
+.py{background:#1d2128;color:#e6e8ec}.py header{color:#a3abb8;border-bottom:3px solid #2c323c;background:#1d2128;position:relative;z-index:1}
+.al i{font-style:normal;color:#a3123a;font-weight:600}.py i{font-style:normal;color:#d6a2ff}.py u{text-decoration:none;color:#8ab4ff}.py s{text-decoration:none;color:#ffab70}
+.py .hl{background:#b8102a66;box-shadow:inset 8px 0 #ff5c72}
+.box{background:#fff;border:3px solid #e4e2db;border-radius:24px;padding:26px 34px;text-align:center}
+.box small{display:block;font:400 28px Lexend;color:#6a707a}.big{font:600 96px/1.25 "IBM Plex Mono"}
+.out{text-align:left;font:500 46px/1.4 "IBM Plex Mono"}
+.nums{display:flex;gap:18px}.n{min-width:88px;height:88px;padding:0 16px;border-radius:20px;border:3px solid #d3d0c7;background:#fff;font:600 44px/82px "IBM Plex Mono";text-align:center}
+.n.on{background:#1f6b3a;border-color:#1f6b3a;color:#fff}.n.no{background:#fcecef;border-color:#b8102a;color:#b8102a;text-decoration:line-through}
+.rule{background:#fcecef;border-left:12px solid #b8102a;border-radius:18px;padding:24px 36px;font:600 46px/1.4 "IBM Plex Mono"}
+.rr{display:grid;grid-template-columns:640px 1fr;align-items:center;gap:40px}.rr code{font:600 44px "IBM Plex Mono"}
+.li{display:flex;gap:30px;align-items:center;background:#fff;border:3px solid #e4e2db;border-radius:24px;padding:24px 36px}
+.li em{flex:none;width:66px;height:66px;border-radius:50%;background:#b8102a;color:#fff;font:600 34px/66px Lexend;text-align:center}
+code{font-family:"IBM Plex Mono";font-weight:600}
+table{border-collapse:collapse;font:500 40px/1 "IBM Plex Mono";background:#fff;width:100%}td,th{border:3px solid #e4e2db;padding:8px;text-align:center;font-weight:500;height:58px}th{color:#6a707a;background:#f4f3ee}
+.brand{position:absolute;top:36px;right:110px;z-index:2;display:flex;gap:16px;align-items:center;font:600 34px Lexend}.brand svg{width:50px}
+#sub{position:absolute;left:0;right:0;bottom:0;height:190px;background:#171a1f;color:#fff;z-index:5;display:grid;place-items:center;text-align:center;direction:rtl;font:500 54px/1.4 "IBM Plex Sans Arabic",Lexend;padding:0 120px}
+#bar{position:absolute;bottom:190px;left:0;height:8px;background:#b8102a;z-index:6}
+</style></head><body>
+<div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#c8102e"/><path d="M15 12l-6 8 6 8M25 12l6 8-6 8" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>InfoPour<b>Bac</b></span></div>
+
+<section class="sc" data-from="h1">
+ <div class="row"><div data-in="h1"><h1>Afficher<br>« Bonjour »<br><b>100 fois ?</b></h1></div>
+ <div style="position:relative;height:500px"><div class="code py" data-in="h2" data-out="h3" style="position:absolute;inset:0"><header>Python</header><pre id="many"></pre></div>
+ <div class="code py" data-in="h3" style="position:absolute;left:0;right:0;top:110px;font-size:38px"><header>Python, 2 lignes</header><pre><div><i>for</i> i <i>in</i> <u>range</u>(<s>100</s>):</div><div>    <u>print</u>("Bonjour")</div></pre></div></div></div>
+ <div data-in="h4"><h2>La boucle <b>Pour</b> : algorithme et Python</h2></div>
+</section>
+
+<section class="sc" data-from="d1">
+ <h2>C’est quoi, une boucle <b>Pour</b> ?</h2>
+ <div class="li" data-in="d1"><em>1</em><span>Elle <b>répète</b> un bloc d’instructions.</span></div>
+ <div class="li" data-in="d2"><em>2</em><span>Le nombre de tours est <b>connu à l’avance</b>.</span></div>
+ <div class="li" data-in="d3"><em>3</em><span>Le <b>compteur</b> <code>i</code> change à chaque tour.</span></div>
+ <div class="nums" data-in="d3" id="cnt"></div>
+</section>
+
+<section class="sc" data-from="s1">
+ <h2>La syntaxe</h2>
+ <div class="row"><div class="code al" data-in="s1"><header>Algorithme</header><pre><div><i>Pour</i> i <i>de</i> 1 <i>à</i> 5 <i>Faire</i></div><div data-in="s2">    Écrire(i)</div><div data-in="s2+1.4"><i>Fin Pour</i></div></pre></div>
+ <div class="code py" data-in="s3"><header>Python</header><pre><div><i>for</i> i <i>in</i> <u>range</u>(<s>1</s>, <s>6</s>)<span class="mk">:</span></div><div><span class="mk">    </span><u>print</u>(i)</div></pre></div></div>
+ <div class="row"><div class="li" data-in="s4"><em>:</em><span>deux-points en fin de ligne</span></div><div class="li" data-in="s4+1"><em>→</em><span>bloc indenté (4 espaces)</span></div></div>
+</section>
+
+<section class="sc" data-from="t0">
+ <h2>Exécution <b>pas à pas</b></h2>
+ <div class="row"><div class="code py"><header>Python</header><pre id="tr"><div><i>for</i> i <i>in</i> <u>range</u>(<s>1</s>, <s>6</s>):</div><div>    <u>print</u>(i)</div></pre></div>
+ <div class="box" style="flex:.4"><small>i</small><div class="big r" id="ti"></div></div>
+ <div class="box out" style="flex:.45;height:420px"><small>Écran</small><div id="to"></div></div></div>
+ <div class="nums" id="tn"></div>
+</section>
+
+<section class="sc" data-from="p1">
+ <h2>Le <b>piège</b> de la borne de fin</h2>
+ <div class="rr" data-in="p2"><code>Pour i de 1 à <b>5</b></code><div class="nums"><div class="n on">1</div><div class="n on">2</div><div class="n on">3</div><div class="n on">4</div><div class="n on">5</div></div></div>
+ <div class="rr" data-in="p3"><code>range(1, <b>5</b>)</code><div class="nums"><div class="n on">1</div><div class="n on">2</div><div class="n on">3</div><div class="n on">4</div><div class="n no">5</div></div></div>
+ <div class="rr" data-in="p4"><code>range(1, <b>6</b>)</code><div class="nums"><div class="n on">1</div><div class="n on">2</div><div class="n on">3</div><div class="n on">4</div><div class="n on">5</div><div class="n no">6</div></div></div>
+ <div class="rule" data-in="p5">Pour i de d à f  →  range(d, f <b>+ 1</b>)</div>
+</section>
+
+<section class="sc" data-from="r1" id="rs"><h2>Les formes de <b>range</b></h2></section>
+
+<section class="sc" data-from="a1">
+ <h2>Application : <b>1 + 2 + 3 + 4</b></h2>
+ <div class="row"><div class="code py"><header>Python</header><pre id="ac"><div>s = <s>0</s></div><div><i>for</i> i <i>in</i> <u>range</u>(<s>1</s>, <s>5</s>):</div><div>    s = s + i</div><div><u>print</u>(s)</div></pre></div>
+ <div style="flex:.8"><table id="at"></table></div></div>
+ <div class="rule" data-in="a7" style="padding:14px 36px">Affichage : 10</div>
+</section>
+
+<section class="sc" data-from="q1">
+ <h2>À toi de <b>jouer</b> !</h2>
+ <div class="row"><div class="code py" style="flex:1.6"><header>Python</header><pre><div><i>for</i> i <i>in</i> <u>range</u>(<s>2</s>, <s>10</s>, <s>3</s>):</div><div>    <u>print</u>(i)</div></pre></div>
+ <div class="box"><small id="ql"></small><div class="big r" id="qc"></div></div></div>
+ <div class="nums" data-in="q3"><div class="n on">2</div><div class="n on">5</div><div class="n on">8</div><div class="n no" data-in="q4+3">11</div></div>
+ <div class="rule" data-in="q4" style="font-size:40px">début 2, pas 3, arrêt avant 10</div>
+</section>
+
+<section class="sc" data-from="z1">
+ <h2>À <b>retenir</b></h2>
+ <div class="li" data-in="z1"><em>1</em><span>Nombre de tours connu → boucle <b>Pour</b> (<code>for</code>)</span></div>
+ <div class="li" data-in="z2"><em>2</em><span><code>range(d, f + 1)</code> : la borne de fin est <b>exclue</b></span></div>
+ <div class="li" data-in="z3"><em>3</em><span>Somme : départ à <b>0</b>. Produit : départ à <b>1</b>.</span></div>
+ <div data-in="z4" style="text-align:center"><h1 style="font-size:84px">infopour<b>bac</b>.com</h1></div>
+</section>
+
+<div id="bar"></div><div id="sub"></div>
+<script src="timeline.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const at = k => { const [a, o] = k.split('+'); return L[a].t - .1 + (+o || 0); };
+$('#many').innerHTML = '<div><u>print</u>("Bonjour")</div>'.repeat(40);
+const nums = (id, n) => $(id).innerHTML = Array.from({ length: n }, (_, i) => `<div class="n">${i + 1}</div>`).join('');
+nums('#cnt', 5); nums('#tn', 5);
+for (const [k, c, v] of [['r1', 'range(5)', [0, 1, 2, 3, 4]], ['r2', 'range(1, 6)', [1, 2, 3, 4, 5]], ['r3', 'range(0, 11, 2)', [0, 2, 4, 6, 8, 10]], ['r4', 'range(5, 0, -1)', [5, 4, 3, 2, 1]]])
+  $('#rs').insertAdjacentHTML('beforeend', `<div class="rr" data-in="${k}"><code>${c}</code><div class="nums">${v.map((n, i) => `<div class="n on" data-in="${k}+${.6 + i * .25}">${n}</div>`).join('')}</div></div>`);
+const S = $$('.sc'), st = S.map(s => at(s.dataset.from) - .2); st[0] = 0;
+const IN = $$('[data-in]').map(e => [e, at(e.dataset.in), e.dataset.out ? at(e.dataset.out) : 1e9]);
+const ease = x => { x = Math.min(1, Math.max(0, x)); return 1 - (1 - x) ** 3; };
+const hl = (id, k) => $$(id + ' div').forEach((d, i) => d.classList.toggle('hl', i === k));
+
+// Toute l'image est une fonction de t : rendu déterministe.
+window.seek = t => {
+  let c = 0; st.forEach((x, i) => { if (t >= x) c = i; });
+  S.forEach((s, i) => { s.style.display = i === c ? 'flex' : 'none'; s.style.opacity = i ? ease((t - st[i]) / .35) : 1; });
+  for (const [e, a, b] of IN) { const p = ease((t - a) / .45); e.style.opacity = t < b ? p : 0; e.style.transform = p < 1 ? `translateY(${(1 - p) * 30}px)` : 'none'; }
+  $('#many').style.transform = `translateY(${-Math.max(0, t - L.h2.t) * 200}px)`;
+  const k = Math.floor(Math.max(0, t - L.d3.t) / .9);
+  $$('#cnt .n').forEach((n, i) => n.classList.toggle('on', t > L.d3.t && i === Math.min(k, 4)));
+  $$('.mk').forEach((m, i) => m.style.background = t > L.s4.t + i ? '#b8102a' : '');
+  // Trace : ligne for, puis ligne print
+  let n = 0; for (let i = 1; i <= 5; i++) if (t >= L['t' + i].t) n = i;
+  const half = n && t > L['t' + n].t + L['t' + n].d * .55, done = t >= L.t6.t;
+  hl('#tr', done ? 0 : n ? (half ? 1 : 0) : -1); $('#ti').textContent = n || '–';
+  $('#to').innerHTML = Array.from({ length: n ? (half ? n : n - 1) : 0 }, (_, i) => `<div>${i + 1}</div>`).join('');
+  $$('#tn .n').forEach((e, i) => e.classList.toggle('on', i < n));
+  // Somme
+  let a = 0; for (let i = 1; i <= 7; i++) if (t >= L['a' + i].t) a = i;
+  const an = a >= 3 && a <= 6 && t > L['a' + a].t + L['a' + a].d * .35;
+  hl('#ac', a === 2 ? 0 : a === 7 ? 3 : a >= 3 ? (an ? 2 : 1) : -1);
+  const rows = [['–', 'départ', '0'], ['1', '0 + 1', '1'], ['2', '1 + 2', '3'], ['3', '3 + 3', '6'], ['4', '6 + 4', '10']];
+  $('#at').innerHTML = '<tr><th>i</th><th>s + i</th><th>s</th></tr>' + rows.map((r, i) => {
+    const cur = a === i + 2, on = a > i + 2 || (cur && (i === 0 || an));
+    return `<tr>${r.map((x, j) => `<td class="${j === 2 ? 'r' : ''}">${on || (cur && j === 0) ? x : '&nbsp;'}</td>`).join('')}</tr>`;
+  }).join('');
+  // Quiz
+  $('#ql').textContent = t < L.q2.end ? 'Réfléchis…' : t < L.q3.t ? 'Temps restant' : 'Réponse';
+  $('#qc').textContent = t < L.q2.end ? '?' : t < L.q3.t ? Math.min(5, Math.ceil(L.q3.t - t)) : '2 5 8';
+  // Sous-titre : le code latin est isolé pour garder son sens de lecture
+  const l = TL.lines.findLast(l => t >= l.t - .1);
+  const sub = l && t < l.end + .6 ? l.ar : '';
+  const h = sub.replace(/Pour i de 1 à 5 Faire|Pour i de d à f|for i in range\(1, 6\)|range\(d, f \+ 1\)|\d \+ \d|Fin Pour|[A-Za-z]+(?:\.com)?/g, m => `<bdi dir="ltr">${m}</bdi>`);
+  if ($('#sub')._h !== h) { $('#sub').innerHTML = '<div>' + h + '</div>'; $('#sub')._h = h; }
+  $('#bar').style.width = t / TL.total * 100 + '%';
+};
+</script></body></html>

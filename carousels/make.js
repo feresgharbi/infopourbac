@@ -1,5 +1,5 @@
 // Génère les carrousels Instagram (1080×1350) et TikTok (1080×1920) d'InfoPourBac.
-// Usage : node make.js   (puppeteer-core + Chrome installé)
+// Usage : node make.js [id]   (puppeteer-core + Chrome installé ; sans id, tous les carrousels)
 const path = require('path');
 const fs = require('fs');
 const puppeteer = require(process.env.PUPPETEER_PATH || 'puppeteer-core');
@@ -32,6 +32,11 @@ const PAIR = (a, p) => `<div class="pair">${ALGO(a)}<div class="arrow">↓</div>
 const ROWS = rows => `<div class="tr">${rows.map(([a, p]) => `<div class="trow${(a + p).length > 30 ? ' stack' : ''}"><code class="a">${hl(a, 'al')}</code><div class="tpy"><span class="to">${(a + p).length > 30 ? '↳' : '→'}</span><code class="p">${hl(p, 'py')}</code></div></div>`).join('')}</div>`;
 const BAD = (bad, good, why) => `<div class="bad"><span class="lbl no">✗ Faux</span><pre>${hl(bad, 'py')}</pre></div>
   <div class="good"><span class="lbl ok">✓ Juste</span><pre>${hl(good, 'py')}</pre></div><p class="why">${why}</p>`;
+
+// exercice : énoncé + exemple d'exécution (entrées en jaune), sans la solution
+const EXO = (lvl, enonce, ins, outs, hint) => `<p class="lvl lvl-${lvl}">${lvl}</p><p class="enon">${enonce}</p>
+  <div class="run"><span class="rcap">Exemple d'exécution</span><pre>${ins.map(l => `<span class="in">${esc(l)}</span>`).join('\n')}\n${outs.map(esc).join('\n')}</pre></div>
+  ${hint ? `<p class="tipline">💡 ${hint}</p>` : ''}`;
 
 // barres d'un tableau : [valeurs, indices déplacés, indices triés, étiquette]
 function BARS(rows) {
@@ -91,12 +96,27 @@ const CAROUSELS = [
       { type: 'cta', title: 'Évite-les toutes', sub: 'Chaque chapitre a ses encadrés « piège fréquent » et sa fiche « À retenir ».', chips: ['Pièges', 'À retenir', '0 DT'] },
     ],
   },
+  {
+    id: '4-serie-boucle-pour',
+    formats: ['carre'], // carré, pour TikTok et Instagram
+    slides: [
+      { type: 'cover', kicker: 'Bac Sciences · Série d\'exercices', title: 'Série <em>boucle Pour</em> : 6 exercices type Bac', sub: 'Du plus facile au plus difficile. Essaie seul, sur papier : <b>la correction est sur ' + SITE + '</b>.' },
+      { title: 'Exercice 1 · Table de multiplication', body: EXO('facile', 'Lis un entier <b>n</b> et affiche sa table de multiplication, de 1 à 10.', ['n = 7'], ['7 x 1 = 7', '7 x 2 = 14', '…', '7 x 10 = 70']) },
+      { title: 'Exercice 2 · Somme des pairs', body: EXO('facile', 'Lis un entier <b>n</b> (n &gt; 0) et affiche la somme des nombres <b>pairs</b> entre 1 et n.', ['n = 10'], ['S = 30'], '2 + 4 + 6 + 8 + 10 = 30') },
+      { title: 'Exercice 3 · Puissance sans **', body: EXO('moyen', 'Lis deux entiers <b>a</b> et <b>b</b> (b ≥ 0) et calcule a<sup>b</sup> avec une boucle, <b>sans</b> l\'opérateur **.', ['a = 2', 'b = 10'], ['2 puissance 10 = 1024'], 'Attention à la valeur de départ du produit.') },
+      { title: 'Exercice 4 · Nombre de diviseurs', body: EXO('moyen', 'Lis un entier <b>n</b> (n &gt; 0) et affiche combien il a de <b>diviseurs</b>.', ['n = 12'], ['12 a 6 diviseurs'], '1, 2, 3, 4, 6 et 12.') },
+      { title: 'Exercice 5 · Occurrences d\'une lettre', body: EXO('moyen', 'Lis une chaîne <b>ch</b> et un caractère <b>c</b>, puis affiche combien de fois c apparaît dans ch.', ['ch = baccalaureat', 'c = a'], ['a apparaît 4 fois']) },
+      { title: 'Exercice 6 · Le miroir', body: EXO('difficile', 'Lis une chaîne <b>ch</b> et affiche son <b>miroir</b> (écrite à l\'envers), avec une boucle Pour.', ['ch = python'], ['Miroir : nohtyp'], 'Le piège est dans le range.') },
+      { type: 'cta', title: 'La correction est en ligne', sub: 'Algorithme, TDO et Python pour les 6 exercices, avec les pièges à éviter.', path: 'Exercices corrigés → Série boucle Pour', chips: ['6 exercices', 'Algorithme + Python', '0 DT'] },
+    ],
+  },
 ];
 
 // ------------------------------------------------------------ gabarit
 const FORMATS = {
   instagram: { w: 1080, h: 1350, pad: '84px 92px 80px 120px', scale: 1, code: 28, bar: 9 },
   tiktok: { w: 1080, h: 1920, pad: '190px 170px 400px 120px', scale: 1.05, code: 31, bar: 13 },
+  carre: { w: 1080, h: 1080, pad: '56px 80px 52px 120px', scale: .86, code: 26, bar: 8 },
 };
 const LOGO = '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#c8102e"/><path d="M15 12l-6 8 6 8M25 12l6 8-6 8" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -108,7 +128,7 @@ function page(slide, i, n, fmt) {
     main = `<div class="cover"><p class="kicker"><span class="flag"></span>${slide.kicker}</p><h1>${slide.title}</h1><p class="sub">${slide.sub}</p></div>`;
   } else if (slide.type === 'cta') {
     main = `<div class="cta"><h2>${slide.title}</h2><p class="sub">${slide.sub}</p>
-      <div class="url">${SITE}</div><div class="chips">${slide.chips.map(c => `<span>${c}</span>`).join('')}</div>
+      <div class="url">${SITE}</div>${slide.path ? `<p class="path">${slide.path}</p>` : ''}<div class="chips">${slide.chips.map(c => `<span>${c}</span>`).join('')}</div>
       <p class="save">Enregistre ce post pour tes révisions 🔖</p></div>`;
   } else {
     main = `<h2>${slide.title}</h2><div class="body">${slide.body}</div>`;
@@ -188,6 +208,14 @@ h2{font-size:${72 * F.scale}px;line-height:1.1;letter-spacing:-.03em;margin:0 0 
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:36px;font-size:30px;color:#6a707a}
 .dots{display:flex;gap:12px}.dots i{width:16px;height:16px;border-radius:50%;background:#d3d0c7}.dots i.on{background:#b8102a;width:44px;border-radius:8px}
 .swipe{font-weight:500;color:#b8102a}
+.lvl{align-self:flex-start;display:inline-block;font:600 28px Lexend;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:8px 24px;margin:0 0 26px!important}
+.lvl-facile{background:#e3f1e7;color:#2f7a49!important}.lvl-moyen{background:#fdf0d5;color:#9a5a00!important}.lvl-difficile{background:#fbe1e5;color:#b8102a!important}
+.enon{font-size:${40 * F.scale}px;font-weight:400!important;color:#171a1f!important}
+.run{background:#1d2128;border-radius:22px;overflow:hidden;margin-bottom:26px}
+.rcap{display:block;font:500 26px Lexend;color:#a3abb8;padding:16px 28px;border-bottom:2px solid #2c323c}
+.run pre{margin:0;padding:20px 28px 24px;font:400 ${F.code}px/1.6 "IBM Plex Mono",monospace;color:#e6e8ec;white-space:pre}
+.run .in{color:#f4c542}
+.path{margin:-10px 0 0;font-size:${34 * F.scale}px;font-weight:500;color:#3b414b}
 </style></head><body><div class="frame">
 <div class="top"><div class="brand">${LOGO}<span>Info<b>Pour</b>Bac</span></div><div class="count">${String(i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}</div></div>
 <div class="main">${main}</div>
@@ -203,12 +231,18 @@ h2{font-size:${72 * F.scale}px;line-height:1.1;letter-spacing:-.03em;margin:0 0 
   for (const fmt of Object.keys(FORMATS)) {
     const F = FORMATS[fmt];
     await p.setViewport({ width: F.w, height: F.h, deviceScaleFactor: 1 });
-    for (const c of CAROUSELS) {
+    for (const c of CAROUSELS.filter(c => (!process.argv[2] || c.id === process.argv[2]) && (c.formats || ['instagram', 'tiktok']).includes(fmt))) {
       const dir = path.join(OUT, fmt, c.id);
       fs.mkdirSync(dir, { recursive: true });
       for (let i = 0; i < c.slides.length; i++) {
-        await p.setContent(page(c.slides[i], i, c.slides.length, fmt), { waitUntil: 'domcontentloaded' });
-        await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))]));
+        await p.setContent(page(c.slides[i], i, c.slides.length, fmt), { waitUntil: 'load' });
+        // attendre les polices : sinon la slide part en Arial / Times
+        const ko = await p.evaluate(async () => {
+          for (const f of ['300 40px Lexend', '400 40px Lexend', '500 40px Lexend', '600 40px Lexend', '700 40px Lexend', '400 40px "IBM Plex Mono"', '500 40px "IBM Plex Mono"', '600 40px "IBM Plex Mono"'])
+            if (!(await document.fonts.load(f, 'aé')).length) return f;
+          await document.fonts.ready;
+        });
+        if (ko) problems.push(`${fmt}/${c.id}/${i + 1} : police ${ko} non chargée`);
         // contrôle : rien ne doit dépasser du cadre de contenu
         const over = await p.evaluate(() => {
           const m = document.querySelector('.main'), f = document.querySelector('.foot');

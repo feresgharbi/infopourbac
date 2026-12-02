@@ -124,8 +124,14 @@ def t_gloss():
     return _svg(R(30, 18, 100, 64, 'l', 4) + L((80, 18), (80, 82), c='ln2') + T(55, 50, 'A', 'ta', 22) + T(105, 50, 'Z', 'tx', 22))
 
 
+def t_serie():
+    o = ''.join(R(16, 16 + k * 24, 18, 18, 'a' if k < 2 else 'l', 3) + L((42, 25 + k * 24), (98, 25 + k * 24), c='ln2') for k in range(3))
+    return _svg(o + '<path class="ln thick" d="M124 34a16 16 0 1 1-10 -4" fill="none" marker-end="MK"/>')
+
+
 THUMBS = {1: t1, 2: t2, 3: t3, 4: t4, 5: t5, 6: t6, 7: t7, 8: t8, 9: t9, 10: t10, 11: t11,
-          'algorithmes-classiques': t_algos, 'bac-pratique': t_bac, 'glossaire': t_gloss}
+          'algorithmes-classiques': t_algos, 'bac-pratique': t_bac, 'glossaire': t_gloss,
+          'exercices/serie-boucle-pour': t_serie}
 
 
 def thumb(key):

@@ -1,6 +1,6 @@
 # InfoPourBac : texte intégral du cours
 
-Source : https://infopourbac.com — mis à jour le 24 novembre 2026.
+Source : https://infopourbac.com — mis à jour le 2 décembre 2026.
 
 
 ======================================================================
@@ -585,7 +585,9 @@ Algorithme Pour i de 1 à 5 Faire
  Pour i de 0 à n - 1 Faire for i in range(n): 0, 1, …, n − 1 
  Pour i de 1 à n Faire for i in range(1, n + 1): 1, 2, …, n 
  Pour i de 0 à 10 (pas = 2) Faire for i in range(0, 11, 2): 0, 2, 4, 6, 8, 10 
- Pour i de n à 1 (pas = -1) Faire for i in range(n, 0, -1): n, n − 1, …, 1
+ Pour i de n à 1 (pas = -1) Faire for i in range(n, 0, -1): n, n − 1, …, 1 
+
+ Pour t'entraîner Entraîne-toi avec la série d'exercices corrigés sur la boucle Pour : 6 exercices, du plus facile au plus difficile.
 
 ## La boucle Tant que (condition testée avant)
 
@@ -1593,6 +1595,242 @@ Q : Comment convertir un nombre en binaire sans bin() ?
 R : On divise successivement par 2 et on ajoute chaque reste à gauche d'une chaîne : ch = str(n % 2) + ch , puis n = n // 2 , jusqu'à n = 0.
 Q : Comment calculer le PGCD de deux nombres en Python ?
 R : Avec l'algorithme d'Euclide : tant que b est non nul, on remplace (a, b) par (b, a % b) ; le PGCD est la dernière valeur de a.
+
+======================================================================
+# Série d'exercices corrigés : la boucle Pour
+URL : https://infopourbac.com/exercices/serie-boucle-pour/
+
+Six exercices sur la boucle Pour , classés du plus facile au plus difficile. Pour chacun : l'énoncé, un exemple d'exécution, puis la correction complète (algorithme, TDO et Python). Cherche d'abord seul, sur papier, avant d'ouvrir la correction : c'est comme ça qu'on progresse.
+
+En bref :
+- Boucle Pour = nombre de tours connu à l'avance.
+- Pour i de d à f Faire → for i in range(d, f + 1):
+- Somme et compteur commencent à 0 , produit à 1 , chaîne résultat à "" .
+- Parcours à l'envers : range(f, d - 1, -1) .
+
+## Table de multiplication · facile
+
+Écrire un algorithme qui lit un entier n et affiche sa table de multiplication, de 1 à 10.
+
+ Exemple d'exécution n = 7 
+7 x 1 = 7
+7 x 2 = 14
+…
+7 x 10 = 70
+
+ Voir la correction Algorithme Algorithme Table
+ Début 
+ Écrire ( "n = " )
+ Lire (n)
+ Pour i de 1 à 10 Faire 
+ Écrire (n, " x " , i, " = " , n * i)
+ Fin Pour 
+ Fin 
+
+ Traduction en Python Copier n = int ( input ( "n = " ))
+ for i in range ( 1 , 11 ):
+ print (n, "x" , i, "=" , n * i) 
+
+ Tableau de déclaration des objets (TDO) Objet Type / Nature 
+ n Entier 
+ i Entier 
+
+ Attention, piège fréquent range(1, 10) s'arrête à 9 : la ligne 7 x 10 = 70 manquerait. Pour aller jusqu'à 10, la borne de fin est 11 .
+
+## Somme des nombres pairs · facile
+
+Écrire un algorithme qui lit un entier n (n > 0) et affiche la somme des nombres pairs compris entre 1 et n.
+
+ Exemple d'exécution n = 10 
+S = 30
+
+ Voir la correction Algorithme Algorithme SommePairs
+ Début 
+ Écrire ( "n = " )
+ Lire (n)
+ s ← 0 
+ Pour i de 1 à n Faire 
+ Si i MOD 2 = 0 Alors 
+ s ← s + i
+ Fin Si 
+ Fin Pour 
+ Écrire ( "S = " , s)
+ Fin 
+
+ Traduction en Python Copier n = int ( input ( "n = " ))
+s = 0 
+ for i in range ( 1 , n + 1 ):
+ if i % 2 == 0 :
+ s = s + i
+ print ( "S =" , s) 
+
+ Tableau de déclaration des objets (TDO) Objet Type / Nature 
+ n Entier 
+ s Entier 
+ i Entier 
+
+ Déroulement pour n = 10 i 1 2 3 4 5 6 7 8 9 10 
+ s 0 2 2 6 6 12 12 20 20 30 
+
+ Astuce pour le Bac Autre solution, deux fois moins de tours : partir de 2 avec un pas de 2. Pour i de 2 à n (pas = 2) Faire → for i in range(2, n + 1, 2): , sans Si.
+
+## Puissance sans ** · moyen
+
+Écrire un algorithme qui lit deux entiers a et b (b ≥ 0) et calcule a b avec une boucle, sans utiliser l'opérateur ** .
+
+ Exemple d'exécution a = 2 
+ b = 10 
+2 puissance 10 = 1024
+
+ Voir la correction Algorithme Algorithme Puissance
+ Début 
+ Écrire ( "a = " )
+ Lire (a)
+ Écrire ( "b = " )
+ Lire (b)
+ p ← 1 
+ Pour i de 1 à b Faire 
+ p ← p * a
+ Fin Pour 
+ Écrire (a, " puissance " , b, " = " , p)
+ Fin 
+
+ Traduction en Python Copier a = int ( input ( "a = " ))
+b = int ( input ( "b = " ))
+p = 1 
+ for i in range ( 1 , b + 1 ):
+ p = p * a
+ print (a, "puissance" , b, "=" , p) 
+
+ Tableau de déclaration des objets (TDO) Objet Type / Nature 
+ a Entier 
+ b Entier 
+ p Entier 
+ i Entier 
+
+ Attention, piège fréquent Un produit commence à 1 , jamais à 0 : avec p ← 0 , le résultat serait toujours 0.
+ À savoir Si b = 0, la boucle ne fait aucun tour et le programme affiche 1 : c'est juste, car a 0 = 1.
+
+## Nombre de diviseurs · moyen
+
+Écrire un algorithme qui lit un entier n (n > 0) et affiche le nombre de ses diviseurs.
+
+ Exemple d'exécution n = 12 
+12 a 6 diviseurs
+
+ Voir la correction Algorithme Algorithme Diviseurs
+ Début 
+ Écrire ( "n = " )
+ Lire (n)
+ nb ← 0 
+ Pour d de 1 à n Faire 
+ Si n MOD d = 0 Alors 
+ nb ← nb + 1 
+ Fin Si 
+ Fin Pour 
+ Écrire (n, " a " , nb, " diviseurs" )
+ Fin 
+
+ Traduction en Python Copier n = int ( input ( "n = " ))
+nb = 0 
+ for d in range ( 1 , n + 1 ):
+ if n % d == 0 :
+ nb = nb + 1 
+ print (n, "a" , nb, "diviseurs" ) 
+
+ Tableau de déclaration des objets (TDO) Objet Type / Nature 
+ n Entier 
+ nb Entier 
+ d Entier 
+
+ Les diviseurs de 12 sont 1, 2, 3, 4, 6 et 12 : le compteur nb passe donc six fois dans nb ← nb + 1 .
+ Astuce pour le Bac Un nombre qui a exactement 2 diviseurs (1 et lui-même) est premier . Avec ce programme, tu sais déjà tester si un nombre est premier : il suffit de vérifier nb = 2 .
+
+## Occurrences d'une lettre · moyen
+
+Écrire un algorithme qui lit une chaîne ch et un caractère c , puis affiche combien de fois c apparaît dans ch.
+
+ Exemple d'exécution ch = baccalaureat 
+ c = a 
+a apparaît 4 fois
+
+ Voir la correction Algorithme Algorithme Occurrences
+ Début 
+ Écrire ( "ch = " )
+ Lire (ch)
+ Écrire ( "c = " )
+ Lire (c)
+ nb ← 0 
+ Pour i de 0 à Long(ch) - 1 Faire 
+ Si ch[i] = c Alors 
+ nb ← nb + 1 
+ Fin Si 
+ Fin Pour 
+ Écrire (c, " apparaît " , nb, " fois" )
+ Fin 
+
+ Traduction en Python Copier ch = input ( "ch = " )
+c = input ( "c = " )
+nb = 0 
+ for i in range ( len (ch)):
+ if ch[i] == c:
+ nb = nb + 1 
+ print (c, "apparaît" , nb, "fois" ) 
+
+ Tableau de déclaration des objets (TDO) Objet Type / Nature 
+ ch Chaîne 
+ c Caractère 
+ nb Entier 
+ i Entier 
+
+ Attention, piège fréquent Les indices d'une chaîne vont de 0 à Long(ch) - 1 . En Python, range(len(ch)) donne exactement ces indices ; range(1, len(ch) + 1) sauterait la première lettre et finirait par une IndexError .
+ À savoir Ici on lit une chaîne : pas de int() autour de input() . Et attention aux majuscules : "A" et "a" sont deux caractères différents.
+
+## Le miroir d'une chaîne · difficile
+
+Écrire un algorithme qui lit une chaîne ch et construit puis affiche son miroir (la chaîne écrite à l'envers), en utilisant une boucle Pour.
+
+ Exemple d'exécution ch = python 
+Miroir : nohtyp
+
+ Voir la correction Algorithme Algorithme Miroir
+ Début 
+ Écrire ( "ch = " )
+ Lire (ch)
+ inv ← "" 
+ Pour i de Long(ch) - 1 à 0 ( pas = - 1 ) Faire 
+ inv ← inv + ch[i]
+ Fin Pour 
+ Écrire ( "Miroir : " , inv)
+ Fin 
+
+ Traduction en Python Copier ch = input ( "ch = " )
+inv = "" 
+ for i in range ( len (ch) - 1 , - 1 , - 1 ):
+ inv = inv + ch[i]
+ print ( "Miroir :" , inv) 
+
+ Tableau de déclaration des objets (TDO) Objet Type / Nature 
+ ch Chaîne 
+ inv Chaîne 
+ i Entier 
+
+ Attention, piège fréquent Pour descendre jusqu'à l'indice 0 inclus, la borne de fin de range est -1 : range(len(ch) - 1, 0, -1) oublierait la première lettre et afficherait nohty .
+ Astuce pour le Bac Autre solution, sans pas négatif : parcourir la chaîne normalement et ajouter chaque lettre devant le résultat. inv ← ch[i] + inv → inv = ch[i] + inv .
+
+## À retenir
+- Avant d'écrire la boucle, fixe la valeur de départ : 0 pour une somme ou un compteur, 1 pour un produit, "" pour une chaîne.
+- Pour i de d à f → range(d, f + 1) : la borne de fin est exclue en Python.
+- Parcourir une chaîne : range(len(ch)) ; à l'envers : range(len(ch) - 1, -1, -1) .
+- Teste ton programme à la main sur l'exemple, ligne par ligne, avec un tableau de déroulement.
+
+## Questions fréquentes
+Q : Faut-il écrire le TDO dans la correction ?
+R : Oui. Au Bac, l'algorithme est accompagné de son tableau de déclaration des objets (TDO), qui donne le type de chaque variable, y compris le compteur de la boucle.
+Q : Pourquoi range(1, n + 1) et pas range(1, n) ?
+R : Parce que range s'arrête avant sa borne de fin. range(1, n) va de 1 à n − 1 ; pour inclure n comme dans Pour i de 1 à n , il faut écrire range(1, n + 1) .
+Q : Quand utiliser Pour plutôt que Tant que ?
+R : Quand le nombre de tours est connu avant d'entrer dans la boucle : de 1 à n, de 1 à 10, tous les caractères d'une chaîne. Si l'arrêt dépend d'une condition (par exemple n devient nul), on utilise Tant que.
 
 ======================================================================
 # Glossaire
