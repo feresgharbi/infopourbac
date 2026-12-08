@@ -1,0 +1,151 @@
+1
+00:00:00,250 --> 00:00:03,243
+Combien de fois doubler 1 pour dépasser 1000 ?
+
+2
+00:00:03,253 --> 00:00:05,447
+On ne connaît pas le nombre de tours à l’avance.
+
+3
+00:00:05,457 --> 00:00:07,428
+Pour ça, il y a la boucle Tant que.
+
+4
+00:00:07,438 --> 00:00:10,862
+On révise la boucle Tant que, en algorithme et en Python.
+
+5
+00:00:11,212 --> 00:00:14,588
+La boucle Tant que répète un bloc, tant qu’une condition est vraie.
+
+6
+00:00:14,598 --> 00:00:16,940
+La condition est testée avant chaque tour.
+
+7
+00:00:16,950 --> 00:00:20,234
+Si elle est fausse dès le départ, la boucle ne s’exécute jamais.
+
+8
+00:00:20,584 --> 00:00:24,664
+En algorithme, on écrit : Tant que n < 1000 Faire.
+
+9
+00:00:24,674 --> 00:00:27,646
+Ensuite, le bloc à répéter, puis Fin Tant que.
+
+10
+00:00:27,656 --> 00:00:31,227
+En Python, cela devient : while n < 1000.
+
+11
+00:00:31,237 --> 00:00:33,968
+N’oublie pas les deux-points, et l’indentation du bloc.
+
+12
+00:00:34,318 --> 00:00:37,738
+Exécutons pas à pas. Au départ, n vaut 1.
+
+13
+00:00:37,748 --> 00:00:41,377
+1 < 1000 : c’est vrai. n devient 2.
+
+14
+00:00:41,387 --> 00:00:45,161
+2 < 1000 : vrai. n devient 4.
+
+15
+00:00:45,171 --> 00:00:49,562
+Et ainsi de suite : 8, 16, 32… jusqu’à 512.
+
+16
+00:00:49,572 --> 00:00:54,342
+512 < 1000 : vrai. n devient 1024.
+
+17
+00:00:54,352 --> 00:00:59,555
+1024 < 1000 : faux ! La boucle s’arrête, après 10 tours.
+
+18
+00:00:59,905 --> 00:01:02,195
+Attention au piège : la boucle infinie !
+
+19
+00:01:02,205 --> 00:01:05,189
+Ici, rien ne change dans la boucle : n vaut toujours 1.
+
+20
+00:01:05,199 --> 00:01:08,341
+La condition reste vraie, et le programme ne s’arrête jamais.
+
+21
+00:01:08,351 --> 00:01:11,616
+Règle : la boucle doit modifier la variable de la condition.
+
+22
+00:01:11,966 --> 00:01:15,262
+Application classique du Bac : compter les chiffres d’un nombre.
+
+23
+00:01:15,272 --> 00:01:20,474
+Prenons n = 352. Le compteur nb commence à 0.
+
+24
+00:01:20,484 --> 00:01:25,323
+352 ≠ 0 : nb vaut 1, et on retire le dernier chiffre.
+
+25
+00:01:25,333 --> 00:01:29,725
+35 ≠ 0 : nb vaut 2. n devient 3.
+
+26
+00:01:29,735 --> 00:01:33,910
+3 ≠ 0 : nb vaut 3. n devient 0.
+
+27
+00:01:33,920 --> 00:01:38,676
+n vaut 0 : la boucle s’arrête. 352 a 3 chiffres.
+
+28
+00:01:39,026 --> 00:01:40,539
+Alors, Pour ou Tant que ?
+
+29
+00:01:40,549 --> 00:01:43,202
+Nombre de tours connu à l’avance : boucle Pour.
+
+30
+00:01:43,212 --> 00:01:45,635
+Ça dépend d’une condition : boucle Tant que.
+
+31
+00:01:45,985 --> 00:01:48,873
+À toi de jouer ! Qu’affiche ce programme ?
+
+32
+00:01:48,883 --> 00:01:51,697
+Tu as cinq secondes. Réfléchis !
+
+33
+00:01:56,447 --> 00:01:57,962
+La réponse : 3.
+
+34
+00:01:57,972 --> 00:02:04,147
+50, 25, 12, 6, puis 3. Et 3 n’est plus supérieur à 5.
+
+35
+00:02:04,497 --> 00:02:07,516
+En résumé : Tant que répète tant que la condition est vraie.
+
+36
+00:02:07,526 --> 00:02:09,868
+La condition est testée avant chaque tour.
+
+37
+00:02:09,878 --> 00:02:13,340
+Et la boucle doit changer la condition, sinon elle ne s’arrête jamais.
+
+38
+00:02:13,350 --> 00:02:19,206
+Retrouve le cours complet, gratuitement, sur infopourbac.com. Bonne révision !

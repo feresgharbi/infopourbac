@@ -167,3 +167,67 @@ Table de multiplication, somme des pairs, puissance, diviseurs, occurrences, mir
 🔖 Enregistre le post et envoie-le à ton binôme de révision.
 
 #bactunisie #bacinfo #bacscientifique #bac2027 #python #algorithmique #exercices #boucle #revisionbac #tunisie
+
+## Vidéo — Réviser la boucle Tant que (while)
+
+Fichier : `video/boucle-tant-que/boucle-tant-que.mp4` (1080×1920, ~2 min 20, voix off FR + sous-titres arabes incrustés, musique et bruitages inclus).
+Sous-titres séparés : `boucle-tant-que.ar.srt` et `boucle-tant-que.fr.srt`. Texte : `script.js`, puis `node voice.js && python mix.py && node render.js`.
+
+**TikTok**
+
+La boucle Tant que (while) en 2 minutes 🔁 Organigramme, syntaxe, pas à pas, le piège de la boucle infinie et un quiz à la fin. Tu as trouvé la réponse ? Dis-la en commentaire 👇
+Cours complet gratuit : infopourbac.com (lien en bio)
+#bactunisie #bacinfo #bacscientifique #python #algorithme #while #revisionbac #bac2027 #pourtoi
+
+## Vidéo — L'histoire d'Ahmed (animation, dialecte tunisien)
+
+Fichier : `video/ahmed/ahmed.mp4` (1080×1920, 44 s, voix off en dialecte tunisien générée avec Swai, voix « Sherif » ; musique à ajouter dans l'éditeur Reels/TikTok, volume bas).
+Source : `video/ahmed/ahmed.html` (timings calés sur `video/ahmed/voix.wav`). Dans `video/` : `node render.js --seconds 44 --page ahmed/ahmed.html --out ahmed/ahmed-sans-voix.mp4`, puis ffmpeg pour ajouter `ahmed/voix.wav`.
+
+**Instagram**
+
+هذا أحمد 👋 يقرا Bac Math.
+الـMath ماشية منظّمة… أما الـInfo ؟ ضايع بالكل 😵‍💫
+Algorithme، Python، TDO، boucle Pour… كلّو يتلخبط في مخّو، و الـdevoir جا بـ 6/20.
+
+لين صاحبو بعثلو lien : infopourbac.com 💡
+موقع بلاش 100%، من غير تسجيل.
+✓ الـcours مفسّرة، بالساهل
+✓ Algorithme و Python جنب بعضهم
+✓ Exercices مصلّحين كيف الـBac
+
+شوية بشوية، أحمد ولّى يفهم 💪
+
+و إنت، ضايع في الـInfo ؟ اعمل كيف أحمد و ابدا توّا.
+👉 infopourbac.com (الـlien في البيو) · بلاش 100%، بلا تسجيل
+📩 ابعثها لصاحبك اللي ضايع في الـInfo
+
+#BacMath #BacTunisie #Bac2027 #BacInfo #InfoPourBac #Python #Algorithme #RevisionBac #تونس #باكالوريا
+
+**TikTok**
+
+أحمد كان ضايع في الـInfo… حتى لقى infopourbac.com 💡 موقع بلاش 100%. و إنت، تعرف واحد كيف أحمد ؟ تاغيه 👇
+بلا تسجيل : الـlien في البيو
+#BacMath #BacTunisie #Bac2027 #BacInfo #Python #RevisionBac #تونس #pourtoi
+
+## 5 — Série boucle Tant que (exercices, correction sur le site)
+
+Dossier : `carre/5-serie-boucle-tant-que/` (carré 1080×1080, TikTok et Instagram), 8 slides. Texte dans `make.js`, puis `node make.js 5-serie-boucle-tant-que`.
+Correction : https://infopourbac.com/exercices/serie-boucle-tant-que/ (contenu dans `content/series.py`, puis `python build.py`).
+
+**TikTok**
+
+6 exercices sur la boucle Tant que, du plus facile au plus difficile 🔁 Le n°6 (Syracuse) va te faire réfléchir 🤯 Tu bloques à lequel ? Dis-le en commentaire 👇
+Correction complète (algorithme + TDO + Python) sur infopourbac.com : lien en bio.
+#bactunisie #bacinfo #bacscientifique #python #algorithme #while #exercices #revisionbac #bac2027 #pourtoi
+
+**Instagram**
+
+Série boucle Tant que : 6 exercices type Bac 🔁
+
+Saisie contrôlée, nombre de chiffres, somme des chiffres, moyenne avec arrêt à 0, inverse d'un nombre, suite de Syracuse. Essaie seul, sur papier, avant de regarder la correction.
+
+✅ La correction complète (algorithme, TDO, Python et tableau de déroulement, avec les pièges à éviter) est gratuite : lien en bio → Exercices corrigés.
+🔖 Enregistre le post et envoie-le à ton binôme de révision.
+
+#bactunisie #bacinfo #bacscientifique #bac2027 #python #algorithmique #exercices #boucle #while #revisionbac #tunisie

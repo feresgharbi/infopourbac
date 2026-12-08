@@ -131,7 +131,7 @@ def t_serie():
 
 THUMBS = {1: t1, 2: t2, 3: t3, 4: t4, 5: t5, 6: t6, 7: t7, 8: t8, 9: t9, 10: t10, 11: t11,
           'algorithmes-classiques': t_algos, 'bac-pratique': t_bac, 'glossaire': t_gloss,
-          'exercices/serie-boucle-pour': t_serie}
+          'exercices/serie-boucle-pour': t_serie, 'exercices/serie-boucle-tant-que': t_serie}
 
 
 def thumb(key):

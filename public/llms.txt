@@ -20,6 +20,7 @@
 
 - [Les algorithmes classiques du Bac informatique](https://infopourbac.com/algorithmes-classiques/): Les fonctions qui reviennent au Bac pratique : premier, diviseurs, parfait, PGCD, somme des chiffres, palindrome, binaire, factorielle. Algorithme + Python.
 - [Série d'exercices corrigés : la boucle Pour](https://infopourbac.com/exercices/serie-boucle-pour/): 6 exercices corrigés sur la boucle Pour, du plus facile au plus difficile : algorithme, TDO et Python pour chaque exercice. Bac Sciences Tunisie.
+- [Série d'exercices corrigés : la boucle Tant que](https://infopourbac.com/exercices/serie-boucle-tant-que/): 6 exercices corrigés sur la boucle Tant que, du plus facile au plus difficile : algorithme, TDO et Python pour chaque exercice. Bac Sciences Tunisie.
 - [Glossaire](https://infopourbac.com/glossaire/): définitions des termes d'algorithmique et de Python du programme.
 
 ## Optional

@@ -110,6 +110,20 @@ const CAROUSELS = [
       { type: 'cta', title: 'La correction est en ligne', sub: 'Algorithme, TDO et Python pour les 6 exercices, avec les pièges à éviter.', path: 'Exercices corrigés → Série boucle Pour', chips: ['6 exercices', 'Algorithme + Python', '0 DT'] },
     ],
   },
+  {
+    id: '5-serie-boucle-tant-que',
+    formats: ['carre'], // carré, pour TikTok et Instagram
+    slides: [
+      { type: 'cover', kicker: 'Bac Sciences · Série d\'exercices', title: 'Série <em>boucle Tant que</em> : 6 exercices type Bac', sub: 'Du plus facile au plus difficile. Essaie seul, sur papier : <b>la correction est sur ' + SITE + '</b>.' },
+      { title: 'Exercice 1 · Saisie contrôlée', body: EXO('facile', 'Lis une <b>note</b> et redemande-la tant qu\'elle n\'est pas entre 0 et 20. Affiche ensuite la note acceptée.', ['note = 25', 'note = -3', 'note = 15.5'], ['Note acceptée : 15.5']) },
+      { title: 'Exercice 2 · Nombre de chiffres', body: EXO('facile', 'Lis un entier <b>n</b> (n ≥ 0) et affiche son <b>nombre de chiffres</b>.', ['n = 2027'], ['2027 a 4 chiffres'], 'Pense à ce que fait n DIV 10.') },
+      { title: 'Exercice 3 · Somme des chiffres', body: EXO('moyen', 'Lis un entier <b>n</b> (n ≥ 0) et affiche la <b>somme de ses chiffres</b>.', ['n = 2027'], ['Somme des chiffres de 2027 = 11'], '2 + 0 + 2 + 7 = 11') },
+      { title: 'Exercice 4 · Arrêt à 0', body: EXO('moyen', 'Lis des entiers jusqu\'à ce qu\'on tape <b>0</b>. Affiche leur <b>somme</b> et leur <b>moyenne</b> (sans le 0).', ['x = 12', 'x = 8', 'x = 16', 'x = 0'], ['Somme = 36', 'Moyenne = 12.0'], 'Et si on tape 0 tout de suite ?') },
+      { title: 'Exercice 5 · L\'inverse d\'un nombre', body: EXO('moyen', 'Lis un entier <b>n</b> (n &gt; 0) et construis le nombre écrit <b>à l\'envers</b>.', ['n = 2027'], ['Inverse de 2027 : 7202']) },
+      { title: 'Exercice 6 · Suite de Syracuse', body: EXO('difficile', 'Tant que le nombre ne vaut pas 1 : s\'il est <b>pair</b>, divise-le par 2, sinon fais <b>3 × n + 1</b>. Affiche le nombre d\'étapes pour arriver à 1.', ['n = 6'], ['6 arrive à 1 en 8 étapes'], '6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1') },
+      { type: 'cta', title: 'La correction est en ligne', sub: 'Algorithme, TDO, Python et tableau de déroulement pour les 6 exercices.', path: 'Exercices corrigés → Série boucle Tant que', chips: ['6 exercices', 'Algorithme + Python', '0 DT'] },
+    ],
+  },
 ];
 
 // ------------------------------------------------------------ gabarit
